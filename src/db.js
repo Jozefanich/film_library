@@ -91,11 +91,23 @@ function findMovie(title){
   })
 }
 
-
+  function deleteMovie(filePath) {
+  return new Promise((resolve, reject) => {
+    db.run(
+      'DELETE FROM movies WHERE file_path = ?',
+      [filePath],
+      (err) => {
+        if (err) reject(err)
+        else resolve()
+      }
+    )
+  })
+}
 
 export {
   initializeDatabase,
   insertMovie,
   findMovie,
-  getAllMovies
+  getAllMovies,
+  deleteMovie
 }
