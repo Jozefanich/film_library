@@ -70,6 +70,18 @@ function insertMovie(movie) {
   })
 }
 
+  function getAllMovies() {
+  return new Promise((resolve, reject) => {
+    db.all(
+      'SELECT * FROM movies ORDER BY title ASC',
+      [],
+      (err, rows) => {
+        if (err) reject(err)
+        else resolve(rows)
+      }
+    )
+  })
+}
 
 function findMovie(title){
   return new Promise((resolve,reject)=>{
@@ -84,5 +96,6 @@ function findMovie(title){
 export {
   initializeDatabase,
   insertMovie,
-  findMovie
+  findMovie,
+  getAllMovies
 }
